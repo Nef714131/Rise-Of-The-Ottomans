@@ -1,0 +1,237 @@
+================================================================================
+RISE OF THE OTTOMANS - DEGISIKLIK GUNLUGU (Iyilestirilmis Surum)
+Tarih: 26.12.2026
+================================================================================
+
+KAPSAM
+------
+- Bu surum, "Rise of The Ottomans" modunun (Persistent Kingdoms modulu) bir
+  kopyasi uzerinde yapilan duzeltmeleri icerir.
+- Sunucu paketlerinin hicbirine dokunulmadi. Bu klasorun icindeki
+  "Persistent Kingdoms" klasoru, sunucudaki Modules/Persistent Kingdoms
+  klasorunun uzerine yazilabilecek sekilde hazirlanmistir.
+- Degistirilen dosyalar: scripts.txt, mission_templates.txt,
+  item_kinds1.txt, languages/en/ui.csv
+- Diger tum dosyalar (BRF modeller, sahneler, sesler, dokular) aynen korunmustur.
+
+ONEMLI TEKNIK NOT
+----------------
+Bu moddaki script cagri kimlikleri Warband standart kodlamasini kullanir:
+  script_id = 936748722493063168 + script_sira_no
+Yeni ROT scriptlerinin dogru kimlikleri:
+  pk_faction_save=...567  pk_faction_load=...568  pk_pf_note=...569
+  pk_pf_restore=...570    cf_voice_positions=...571 cf_region_find=...572
+  cf_region_scan=...573   cf_region_info=...574    cf_region_capture_ask=...575
+  cf_region_capture_confirm=...576                 cf_region_capture_cancel=...577
+  cf_region_tick=...578   cf_region_income=...579
+(Bolge/voice scriptleri yukaridaki duzeltmeyle kaldirilmistir; kalan
+scriptlerin kimlikleri degismemistir.)
+
+================================================================================
+1) BOLGE SOHBET KOMUTLARI DUZELTILDI (scripts.txt / wse_chat_message_received)
+================================================================================
+Sorun: Dort bolge komutu da birer script kaymisti; hicbiri dogru isi yapmiyordu:
+  /bolge      -> cf_region_scan cagiriyordu (4 parametre bekler, 1 verildigi icin
+                 hata riski; ayrica hicbir mesaj gondermiyordu)
+  /ele_gecir  -> cf_region_info cagiriyordu (sadece bilgi veriyordu, ele gecirme baslamiyordu)
+  /onay       -> cf_region_capture_ask cagiriyordu (onay yerine yeni istek baslatiyordu)
+  /iptal      -> cf_region_capture_confirm cagiriyordu (iptal yerine onayliyordu)
+
+Duzeltme (cagri kimlikleri birer artirildi):
+  /bolge      -> cf_region_info            (bolge adi, sahibi, uzaklik, gelir bilgisi)
+  /ele_gecir  -> cf_region_capture_ask     (ele gecirme istegi baslatir)
+  /onay       -> cf_region_capture_confirm (bekleyen istegi onaylar)
+  /iptal      -> cf_region_capture_cancel  (istegi/ele gecirmeyi iptal eder)
+
+Oyuna etkisi: Bolge sistemi artik sohbet komutlariyla gercekten kullanilabilir.
+Once /bolge ile bolge bilgisi alinir, /ele_gecir ile istek acilir, 30 saniye
+icinde /onay yazilir, vazgecilirse /iptal yazilir.
+
+================================================================================
+2) BOLGE TARAMASI DUZELTILDI (scripts.txt / cf_region_capture_ask + cf_region_tick)
+================================================================================
+Sorun: Ele gecirme istegi ve surec takibinde, bolgedeki oyuncu sayisini sayan
+cf_region_scan yerine yanlislikla cf_region_income cagriliyordu. Bu yuzden
+"bolgede dusman var mi / en az 2 fraksiyon uyesi var mi / fraksiyonunda en az
+3 uye cevrimici mi" kontrolleri calismiyordu; ayrica her denemede tum kalelere
+500 dinar gelir yaziliyordu (para acigi).
+
+Duzeltme: Iki cagri da cf_region_scan(oyuncu, x, y, z) olarak duzeltildi.
+
+Oyuna etkisi: Ele gecirme kurallari artik uygulaniyor: bolgede dusman varken
+ele gecirme baslayamaz/suramaz, en az 2 fraksiyon uyesi bolgede bulunmali,
+fraksiyonda en az 3 uye cevrimici olmali.
+
+================================================================================
+3) ZAMANLAYICILAR DUZELTILDI (mission_templates.txt / trigger 46 ve 47)
+================================================================================
+Sorun: Bolge zamanlayicisi 60 saniyede bir calisiyordu; halbuki zamanlayici
+slotlari saniye sayiyordu (onay penceresi 30, ele gecirme suresi 180).
+Ayrica bolge geliri (500 dinar/dakika) icin ayri bir cagri yoktu.
+
+Duzeltme (6 sablonun hepsinde: mst_conquest, mst_multiplayer_dm,
+mst_quick_battle, mst_no_money, mst_feudalism, mst_permanent_death):
+  Trigger 46 (her 1 saniye): cf_voice_positions + cf_region_tick
+  Trigger 47 (her 60 saniye): cf_region_income
+
+Oyuna etkisi: Onay suresi gercekten 30 saniye, ele gecirme gercekten 3 dakika
+suruyor; 60. ve 120. saniyede "2 dakika kaldi / 1 dakika kaldi" uyarilari
+dogru zamanda geliyor; ele gecirilen kalenin sandigina dakikada 500 dinar
+gelir ekleniyor; bolgeden uzaklasan oyuncunun ele gecirmesi iptal ediliyor.
+
+================================================================================
+4) SES KONUM GUNCELLEYICISI DUZELTILDI (scripts.txt / cf_voice_positions)
+================================================================================
+Sorun: Script, oyuncunun onceki konumunu oyuncu slotlari (90/91/92) yerine
+yerel degiskenlerle ($91/$92/$93) karsilastiriyordu. Yerel degiskenler her
+saniye sifirlandigi icin her oyuncu her saniye "hareket etti" sayiliyor ve
+ses sunucusuna gereksiz konum paketi gidiyordu.
+
+Duzeltme: Karsilastirmadan once oyuncunun 90/91/92 slotlari yerel
+degiskenlere okunuyor (3x player_get_slot eklendi).
+
+Oyuna etkisi: Konum paketi artik sadece oyuncu gercekten hareket edince
+veya ilk kez girince gidiyor; sunucu bosuna yorulmaz, ses konumlari daha
+dogru guncellenir.
+
+================================================================================
+5) SUNUCU LOG HATALARINA KARSILIK KORUMALAR EKLENDI (scripts.txt)
+================================================================================
+a) cf_agent_pick_lock (loglarda 290 kez "Invalid Agent ID"):
+   Oyuncu uzaklasinca/despawn olunca agent_get_wielded_item hatasi veriyordu.
+   -> Script govdesi agent_is_active korumasi icine alindi.
+
+b) redraw_castle_banner_instance (loglarda 92 kez "Invalid Item Kind ID: -2"):
+   Kale sahipsizken sancak item kimligi -2'ye dusup spawn_item hata veriyordu.
+   -> spawn_item oncesine is_between(item, 0, 1208) korumasi eklendi.
+
+c) cf_use_money_bag_item (loglarda player_adjust_gold uzerinden 60 hata):
+   Para cantasi kullanildiginda gecersiz oyuncu/tutar ile altin ayari
+   yapilabiliyordu.
+   -> Altin cagrisi try_begin(player_is_active, tutar > 0) korumasina alindi.
+
+Oyuna etkisi: Sunucu loglarindaki bu uc hata kaynagi artik sessizce atlanir;
+oyun akisi degismez, sadece hatalar ve olasi bozuk durumlar engellenir.
+
+================================================================================
+6) EKSIK MESHTLI ITEM DUZELTILDI (item_kinds1.txt)
+================================================================================
+Sorun: itm_ot_helm_sultan_saracens iteminin ikinci varyasyonu
+"helm_Sultan_saracens_market" meshini kullaniyordu; bu mesh hicbir BRF
+dosyasinda yoktu (item oyunda gorunmezdi/hata riski tasiyordu).
+
+Duzeltme: Mesh adi, ayni itemin mevcut ilk varyasyonu olan
+"helm_Sultan_saracens" olarak degistirildi (1257_turks_armours.brf icinde mevcut).
+
+Oyuna etkisi: Sultan Saracen migferi artik oyunda duzgun gorunur.
+
+================================================================================
+7) DIL DOSYASI TEMIZLIGI (languages/en/ui.csv)
+================================================================================
+Sorun: "ui_crouch|Crouch" satiri iki kez vardi (log uyarisi uretiyordu).
+Duzeltme: Ikinci tekrar satir kaldirildi (icerik ayni oldugu icin kayip yok).
+
+================================================================================
+DOGRULANAN AMA DEGIS-tIRILMEYENLER
+================================================================================
+- pk_faction_save / pk_faction_load: initialize_scene_globals ve faction
+  banner/isim degisikliklerinden dogru cagriliyor (parametresiz calisan
+  scriptler). Fraksiyon kayitlari kalici TCP veritabanina yaziliyor.
+- pk_pf_note / pk_pf_restore: change_faction ve load_player_return
+  tarafindan dogru parametrelerle cagriliyor. Oyuncunun fraksiyonu
+  hatirlanip geri yukleniyor. Degisiklik gerekmedi.
+- module.ini: 13 ek load_mod_resource kaydi (armors_otto, bork,
+  delilarmor, seljuk_items, silahlar1, 1257_*, 46_Weapons_&_Shields,
+  55_New_Horses, 1866_ranged) dogru ve dosyalari mevcut.
+- troops.txt son sutun degerleri (20/150) aynen korunmustur.
+
+================================================================================
+BILINEN SINIRLAMALAR / SONRAKI ISLER (bilerek elden gecirilmedi)
+================================================================================
+1) Satin alma proplari: 198 adet spr_ot_buy_* prop tanimli ancak sahnelerde
+   yalnizca 4 tanesi yerlestirilmis durumda ( hepsi scn_scene_5'te:
+   spr_ot_buy_armor_sultan_saracens, spr_ot_buy_mermi, spr_ot_buy_tabanca,
+   spr_ot_buy_tufek ). Kalan 194 itemin satin alma proplari sahneye
+   yerlestirilmedigi icin o itemler henuz satin alinamaz.
+   Yerlestirme isi sahne editoru + Havok-guvenli kayit gerektirir; ayri bir
+   calisma olarak yapilmalidir (bkz. onceki scene_6 top/mancinik test notlari).
+
+2) Scene 6 top/mancinik (onemli Not): Onceki oturumda hazirlanan scene_6
+   kusatma test yamasi bu surume dahil edilmemistir; o is henuz dogrulanmamis
+   test asamasindadir ve ayrica ele alinmalidir.
+
+3) Bu surum oyun icinde henuz test edilmedi. Ilk acilista loglardaki
+   "SCRIPT ERROR" satirlarinin azaldigi gozlenmelidir.
+
+================================================================================
+KURULUM
+================================================================================
+Secenek A (tam surum): Bu klasordeki "Persistent Kingdoms" klasorunun
+icerigini, sunucudaki Modules/Persistent Kingdoms klasorunun uzerine kopyalayin.
+Secenek B (sadece yamalar): YAMA_DOSYALARI.zip icindeki ayni yolu koruyan
+dosyalari sunucu modul klasorunun uzerine kopyalayin.
+Ardindan sunucuyu yeniden baslatin (txt degisiklikleri acilista okunur).
+
+TEST ADIMLARI
+-------------
+1) Oyuna girin; harita ve modlarin normal acildigini kontrol edin.
+2) Sohbetin normal calistigini kontrol edin (/bolge gibi bolge komutlari
+   artik ozel bir is yapmaz; normal sohbet metni olarak gider).
+3) Sunucu logunda "SCRIPT ERROR" bulunup bulunmadigini kontrol edin.
+
+================================================================================
+DOGRULAMA NOTLARI
+================================================================================
+- scripts.txt ve mission_templates.txt token butunlukleri dogrulandi
+  (412 scriptin tamami ve tum triggerlar eksiksiz ayristiriliyor).
+- Degisiklik satir sayilari: scripts.txt 7 satir, mission_templates.txt 12 satir
+  (6 sablon x 2 trigger), item_kinds1.txt 1 satir, ui.csv 1 satir silindi.
+- Orijinal kaynak klasorune (calisma/rot_kaynak) dokunulmadi; bu surum ayri
+  bir kopyadir. Istendiginde bu gunluk genisletilerek surdurulebilir.
+
+================================================================================
+
+================================================================================
+GITHUB KAYDI / YUKLEME HARITASI (26.12.2026)
+================================================================================
+Oyuncu (client) deposu:
+  https://github.com/Nef714131/Rise-Of-The-Ottomans/tree/main/Persistent%20Kingdoms
+  Hedef yol: Persistent Kingdoms/<dosya>
+Sunucu deposu:
+  https://github.com/Nef714131/Rise-Of-The-Ottomans-Server
+  Hedef yol: Modules/Persistent Kingdoms/<dosya>
+
+Kontrol (26.12.2026): Iki depodaki asagidaki dosyalar birebir ayni tabandaydi
+(boyut ve Git blob SHA ayni). Duzenlemeler henuz depolara yuklenmedi.
+
+Dosya                    Taban boyut  Taban Git blob SHA                         Yeni boyut  Yeni MD5
+scripts.txt                  613680  0b1c11bd008fa0c6ee03dec4d8edad6b5790df86       600982  f53adf6e110d768476dd76c9e97ec940
+mission_templates.txt        213085  6798beb76d01409f1438cd6fae24c733c86bc1e9       212311  863d51dcb545a5d73686b864302fa98c
+quick_strings.txt              8744  546efd8cc86218d0f5e9813e9d5125ad3929f490         7383  89ba9a4c4ad690356b04fc71cd470ca9
+item_kinds1.txt              232072  efe9f6f2751c22f11218b3ec0c5ecf03d1010e21       232065  df1b600fef930f565c33bad633798289
+languages/en/ui.csv            3064  703a65d32dc0ff8f2ff05a0bb444f5048e161ec5         3047  f0b3d1fc73c167dbfa63025569eae48d
+
+Yukleme checklist'i:
+1) Yukaridaki 5 dosyayi oyuncu deposunda Persistent Kingdoms/ altina yukleyin.
+2) Ayni 5 dosyayi sunucu deposunda Modules/Persistent Kingdoms/ altina yukleyin.
+3) Bu gunlugu (DEGISIKLIK_GUNLUGU.txt) iki depoda da mod klasoru icine koyun:
+   Persistent Kingdoms/DEGISIKLIK_GUNLUGU.txt ve
+   Modules/Persistent Kingdoms/DEGISIKLIK_GUNLUGU.txt
+4) Yukleme sonrasi dosya boyutlarinin "Yeni boyut" degerleriyle eslestigini kontrol edin.
+
+Not: Sunucu deposu kokunde ayrica _pk_script.txt, server_config.ini ve WSE2
+dosyalari vardir; bu duzeltme paketi onlara dokunmaz.
+
+
+================================================================================
+SUNUCU ACILIS ADI: Persistent Kingdoms -> Rise Of The Ottomans (28.12.2026)
+================================================================================
+Ilk sunucu adimi: sunucu, modul adi Rise Of The Ottomans ile acilacak sekilde hazirlandi.
+- Modules/Persistent Kingdoms -> Modules/Rise Of The Ottomans (yeniden adlandirildi)
+- module.ini: module_name = Rise_Of_The_Ottomans
+- Baslatma dosyalari (bat/sh): --module "Rise Of The Ottomans"
+- _pk_script.txt: set_server_name Rise_Of_The_Ottomans (bosluk yerine alt cizgi)
+- Onceki modul duzeltmeleri yeni klasore uygulandi.
+Ayrinti icin bkz: SUNUCU_RENAME_KAYDI.txt
+Oyuncu klasoru de ayni adla olmalidir; yoksa oyuncu sunucuya giremez.
+

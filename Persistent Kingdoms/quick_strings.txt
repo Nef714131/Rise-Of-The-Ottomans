@@ -1,4 +1,4 @@
-183
+155
 qstr_save save
 qstr_update_settings update_settings
 qstr_http://127.0.0.1/upd http://127.0.0.1/update_settings
@@ -154,31 +154,3 @@ qstr_pkf_151 f9claim
 qstr_pkf_152 pk_player_factions.txt
 qstr_pkf_153 {reg0}
 qstr_pkv_154 http://52.29.17.104:7801/pv<{reg0}<{reg1}<{reg2}<{reg3}
-qstr_pkr_155 /bolge
-qstr_pkr_156 /ele_gecir
-qstr_pkr_157 /onay
-qstr_pkr_158 /iptal
-qstr_pkr_159 Bolge_disindasin._Bir_kalenin_yanina_git.
-qstr_pkr_160 BOLGE:_{s1}_|_Sahibi:_{s2}_|_Uzaklik:_{reg0}_m
-qstr_pkr_161 ELE_GECIRME_BASLADI:_{s0}_->_{s1}_|_3_dakika_dayanmali!
-qstr_pkr_162 Onaylamak_icin_30_sn_icinde_/onay_yaz._Iptal:_/iptal
-qstr_pkr_163 Ele_gecirme_IPTAL_edildi_({s1}).
-qstr_pkr_164 Yetersiz_dinar!_Gerekli:_5000_dinar.
-qstr_pkr_165 Fraksiyonunda_en_az_3_uye_online_olmali.
-qstr_pkr_166 Bolgede_en_az_2_fraksiyon_uyesi_olmali.
-qstr_pkr_167 Bolgede_dusman_var_-_once_temizle!
-qstr_pkr_168 Bu_bolge_zaten_fraksiyonunun_kontrolunde.
-qstr_pkr_169 Bolgeye_cok_uzaksin_-_kaleye_yaklas.
-qstr_pkr_170 BOLGE_ELE_GECIRILDI!_{s1}_artik_{s2}_kontrolunde.
-qstr_pkr_171 Onay_suresi_doldu_-_tekrar_/ele_gecir_yaz.
-qstr_pkr_172 Bolgeden_ayrildin_-_ele_gecirme_iptal_edildi.
-qstr_pkr_173 2_dakika_kaldi!
-qstr_pkr_174 Gelir:_500_dinar/dk_(kale_sandigina_eklenir).
-qstr_pkr_175 1_dakika_kaldi!
-qstr_pkr_176 Onay_istegi_iptal_edildi.
-qstr_pkr_177 Bolgeden_ciktin_-_istek_iptal_edildi.
-qstr_pkr_178 Bolgede_dusman_goruldu_-_ele_gecirme_iptal!
-qstr_pkr_179 Bekleyen_bir_istek_yok.
-qstr_pkr_180 Iptal_edilecek_bir_sey_yok.
-qstr_pkr_181 Fraksiyonun_yok_-_once_bir_fraksiyona_katil.
-qstr_pkr_182 Zaten_devam_eden_bir_ele_gecirme_/_onay_istegin_var.
