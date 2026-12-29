@@ -1,0 +1,112 @@
+ui_multiplayer|Oyna
+ui_host_game|Sahne Düzenle
+ui_map_name|Sahne
+ui_downloading_map|Sahne indiriliyor (%d KB)
+ui_duel|Düello
+ui_riding_skill_not_adequate_to_mount|Binilemez
+ui_destructible_target|Yýkýlabilir
+ui_value_killed_teammate|%s bir takým arkadaþýný öldürdü!
+ui_watching_value|%s izleniyor
+ui_character_window|Eylem Menüsü
+ui_inventory_window|Fraksiyon Sohbeti
+ui_party_window|Para Çantasý
+ui_quests_window|Yerel Sohbet
+ui_game_log_window|Sohbet Kaydý
+ui_leave_location_retreat|Oyuncu Ýstatistikleri
+ui_zoom|Yakýnlaþtýrma Görünümü
+ui_crouch|Eðil
+ui_view_outfit|Kýyafeti Gör / Etrafa Bak
+ui_view_orders|Admin Sohbeti
+ui_quick_save|Hedef Seç
+ui_multiplayer_message_all|Genel Sohbet
+ui_multiplayer_message_team|Kullanýlmýyor
+ui_command_line|Kullanýlmýyor
+ui_send_message_all|Herkese mesaj gönder:
+ui_send_message_team|Bu modda kullanýlmýyor
+ui_game_log|Sohbet Kaydý
+ui_everyone_around_control|Animasyon Menüsü
+ui_order_button_hold_this_position|
+ui_order_button_follow_me|
+ui_order_button_charge|
+ui_order_button_stand_ground|
+ui_order_button_retreat|
+ui_order_button_advance|
+ui_order_button_fall_back|
+ui_order_button_spread_out|
+ui_order_button_stand_closer|
+ui_order_button_mount_horses|
+ui_order_button_dismount|
+ui_order_button_hold_fire|
+ui_order_button_fire_at_will|
+ui_order_button_use_blunt_weapons|
+ui_order_button_use_any_weapon|
+ui_order_button_movement_orders|
+ui_order_button_formation_orders|
+ui_order_button_fire_orders|
+ui_use_melee_weapons_e_|
+ui_use_ranged_weapons_e_|
+ui_order_button_use_melee_weapons|
+ui_order_button_use_ranged_weapons|
+ui_order_button_weapon_usage_orders|
+ui_fire_at_my_command_e_|
+ui_fire_now_e_|
+ui_order_button_fire_at_my_command|
+ui_order_button_fire_now|
+ui_order_form_1_row|
+ui_order_form_2_row|
+ui_order_form_3_row|
+ui_order_form_4_row|
+ui_order_form_5_row|
+ui_form_1_row_e_|
+ui_form_2_row_e_|
+ui_form_3_row_e_|
+ui_form_4_row_e_|
+ui_form_5_row_e_|
+ui_all_fire_now_e_|
+ui_left_fire_now_e_|
+ui_middle_fire_now_e_|
+ui_right_fire_now_e_|
+ui_order_button_all_fire_now|
+ui_order_button_left_fire_now|
+ui_order_button_middle_fire_now|
+ui_order_button_right_fire_now|
+ui_order_7|7. Emri Seç
+ui_order_8|8. Emri Seç
+ui_follow_me_e_|
+ui_charge_e_|
+ui_stand_ground_e_|
+ui_retreat_e_|
+ui_mount_horses_e_|
+ui_dismount_e_|
+ui_advance_e_|
+ui_fall_back_e_|
+ui_stand_closer_e_|
+ui_spread_out_e_|
+ui_use_blunt_weapons_e_|
+ui_use_any_weapon_e_|
+ui_hold_fire_e_|
+ui_fire_at_will_e_|
+ui_hold_this_position_e_|
+ui_infantry|
+ui_archers|
+ui_cavalry|
+ui_companions|
+ui_everyone_hear_me|
+ui_everyone|
+ui_everyone_around_me|
+ui_str_hear_me|
+ui_str_and_str|
+ui_str_comma_str|
+ui_particle_systems|Yüksek Detaylý Parçacýk Sistemleri
+ui_cut|Kesici
+ui_pierce|Delici
+ui_blunt|Küt
+ui_autoexpore|Yüksek Kontrast Ton Haritasý Kullan
+ui_change_accessories|Ekstra
+ui_loading_module_info_file|Rise Of The Ottomans
+ui_processing_ini_file|Rise Of The Ottomans
+ui_loading_music|Rise Of The Ottomans
+ui_loading_data|Rise Of The Ottomans
+ui_loading_setting_data|Rise Of The Ottomans
+ui_loading_textures|Rise Of The Ottomans
+ui_finished|Rise Of The Ottomans

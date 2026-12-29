@@ -1,30 +1,30 @@
-ui_multiplayer|Play
-ui_host_game|Edit a Scene
-ui_map_name|Scene
-ui_downloading_map|Downloading scene (%d KB)
-ui_duel|Duel
-ui_riding_skill_not_adequate_to_mount|Not rideable
-ui_destructible_target|Destructible
-ui_value_killed_teammate|%s has killed a teammate!
-ui_watching_value|Spectating %s
-ui_character_window|Action Menu
-ui_inventory_window|Faction Chat
-ui_party_window|Money Bag
-ui_quests_window|Local Chat
-ui_game_log_window|Chat Log
-ui_leave_location_retreat|Player Stats
-ui_zoom|Zoom View
-ui_crouch|Crouch
-ui_view_outfit|View Outfit/Look Around
-ui_view_orders|Admin Chat
-ui_quick_save|Select Target
-ui_multiplayer_message_all|Global Chat
-ui_multiplayer_message_team|Unused
-ui_command_line|Unused
-ui_send_message_all|Send message to everyone:
-ui_send_message_team|Not used in this mod
-ui_game_log|Chat Log
-ui_everyone_around_control|Animation Menu
+ui_multiplayer|Oyna
+ui_host_game|Sahne Düzenle
+ui_map_name|Sahne
+ui_downloading_map|Sahne indiriliyor (%d KB)
+ui_duel|Düello
+ui_riding_skill_not_adequate_to_mount|Binilemez
+ui_destructible_target|Yýkýlabilir
+ui_value_killed_teammate|%s bir takým arkadaþýný öldürdü!
+ui_watching_value|%s izleniyor
+ui_character_window|Eylem Menüsü
+ui_inventory_window|Fraksiyon Sohbeti
+ui_party_window|Para Çantasý
+ui_quests_window|Yerel Sohbet
+ui_game_log_window|Sohbet Kaydý
+ui_leave_location_retreat|Oyuncu Ýstatistikleri
+ui_zoom|Yakýnlaþtýrma Görünümü
+ui_crouch|Eðil
+ui_view_outfit|Kýyafeti Gör / Etrafa Bak
+ui_view_orders|Admin Sohbeti
+ui_quick_save|Hedef Seç
+ui_multiplayer_message_all|Genel Sohbet
+ui_multiplayer_message_team|Kullanýlmýyor
+ui_command_line|Kullanýlmýyor
+ui_send_message_all|Herkese mesaj gönder:
+ui_send_message_team|Bu modda kullanýlmýyor
+ui_game_log|Sohbet Kaydý
+ui_everyone_around_control|Animasyon Menüsü
 ui_order_button_hold_this_position|
 ui_order_button_follow_me|
 ui_order_button_charge|
@@ -70,8 +70,8 @@ ui_order_button_all_fire_now|
 ui_order_button_left_fire_now|
 ui_order_button_middle_fire_now|
 ui_order_button_right_fire_now|
-ui_order_7|Select Order 7
-ui_order_8|Select Order 8
+ui_order_7|7. Emri Seç
+ui_order_8|8. Emri Seç
 ui_follow_me_e_|
 ui_charge_e_|
 ui_stand_ground_e_|
@@ -97,16 +97,16 @@ ui_everyone_around_me|
 ui_str_hear_me|
 ui_str_and_str|
 ui_str_comma_str|
-ui_particle_systems|High Detail Particle Systems
-ui_cut|Cutting
-ui_pierce|Piercing
-ui_blunt|Blunt
-ui_autoexpore|Use High-contrast Tonemap
-ui_change_accessories|Extra
-ui_loading_module_info_file|www.persistent-kingdoms.com
-ui_processing_ini_file|www.persistent-kingdoms.com
-ui_loading_music|www.persistent-kingdoms.com
-ui_loading_data|www.persistent-kingdoms.com
-ui_loading_setting_data|www.persistent-kingdoms.com
-ui_loading_textures|www.persistent-kingdoms.com
-ui_finished|www.persistent-kingdoms.com
+ui_particle_systems|Yüksek Detaylý Parçacýk Sistemleri
+ui_cut|Kesici
+ui_pierce|Delici
+ui_blunt|Küt
+ui_autoexpore|Yüksek Kontrast Ton Haritasý Kullan
+ui_change_accessories|Ekstra
+ui_loading_module_info_file|Rise Of The Ottomans
+ui_processing_ini_file|Rise Of The Ottomans
+ui_loading_music|Rise Of The Ottomans
+ui_loading_data|Rise Of The Ottomans
+ui_loading_setting_data|Rise Of The Ottomans
+ui_loading_textures|Rise Of The Ottomans
+ui_finished|Rise Of The Ottomans

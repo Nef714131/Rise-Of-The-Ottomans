@@ -235,3 +235,18 @@ Ilk sunucu adimi: sunucu, modul adi Rise Of The Ottomans ile acilacak sekilde ha
 Ayrinti icin bkz: SUNUCU_RENAME_KAYDI.txt
 Oyuncu klasoru de ayni adla olmalidir; yoksa oyuncu sunucuya giremez.
 
+
+
+================================================================================
+OYUNCU KLASORU RENAME + YUKLEME EKRANI + TURKCE DESTEK (29.12.2026)
+================================================================================
+- Oyuncu klasoru: Persistent Kingdoms -> Rise Of The Ottomans (sunucu modul adiyla ayni)
+- module.ini: module_name = Rise_Of_The_Ottomans
+- Yukleme ekranindaki www.persistent-kingdoms.com yazisi kaldirildi; ui_loading_* ve ui_finished artik "Rise Of The Ottomans" gosteriyor (languages/en/ui.csv ve languages/tr/ui.csv)
+- TURKCE: languages/tr/ui.csv ve languages/tr/hints.csv eklendi (tidy cp1254). Oyuncu Oyun Secenekleri > Dil = Turkce yaparsa Turkce metinler gorunur. Ayni ceviriler en/ui.csv ve en/hints.csv icine de yazildi; boylece dil Ingilizce seciliyken de ceviriler gorunur.
+- TOM (C tusu) ve TAB (oyuncu istatistikleri) ekranlari: str_player_name/str_kills/str_deaths/str_ping/str_score/str_all_players/str_gold_reg2/str_troop_strength_agility/str_troop_weapon_proficiencies Turkce yapildi (strings.txt).
+- Yetenekler Turkce yapildi (skills.txt, 42 yetenek: ad + aciklama). ONEMLI: Bu dosya herkeste ortak gorunur; dil secimine gore degismez (motor bir yetenek dosyasini bir kez okur). Bu yuzden herkes icin Turkce yazildi.
+- Ayni sekilde strings.txt secili kalemler (fraksiyon adlari, skor satiri vb.) herkes icin Turkce.
+- C penceresi motor tarafindan cizilir; baslik buttonlari (Eylem Menusu, Fraksiyon Sohbeti, Para Cantasi...) ui.csv icinden cevrildi.
+- GitHub'a yuklenecek guncel dosyalar (oyuncu deposu): Rise Of The Ottomans/ altina module.ini, scripts.txt, mission_templates.txt, quick_strings.txt, item_kinds1.txt, languages/en/ui.csv, languages/en/hints.csv, languages/tr/ui.csv, languages/tr/hints.csv, strings.txt, skills.txt, DEGISIKLIK_GUNLUGU.txt
+- Eski Persistent Kingdoms/ klasoru oyuncu deposundan kaldirilmalidir (yeniden adlandirma).
